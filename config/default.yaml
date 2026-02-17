@@ -1,0 +1,138 @@
+# Default configuration for dexterous manipulation
+
+# Robot configuration
+robot:
+  type: shadow_hand
+  urdf_path: robots/urdf/simple_hand.urdf
+  base_link: base_link
+  fingertip_links:
+    - thumb_tip
+    - index_tip
+    - middle_tip
+    - ring_tip
+    - pinky_tip
+  
+  # Joint limits (radians)
+  joint_limits:
+    thumb_joint_1: [-1.57, 1.57]
+    thumb_joint_2: [-1.57, 1.57]
+    thumb_joint_3: [-1.57, 1.57]
+    index_joint_1: [-1.57, 1.57]
+    index_joint_2: [-1.57, 1.57]
+    index_joint_3: [-1.57, 1.57]
+    middle_joint_1: [-1.57, 1.57]
+    middle_joint_2: [-1.57, 1.57]
+    middle_joint_3: [-1.57, 1.57]
+    ring_joint_1: [-1.57, 1.57]
+    ring_joint_2: [-1.57, 1.57]
+    ring_joint_3: [-1.57, 1.57]
+    pinky_joint_1: [-1.57, 1.57]
+    pinky_joint_2: [-1.57, 1.57]
+    pinky_joint_3: [-1.57, 1.57]
+  
+  # Velocity limits (rad/s)
+  max_velocities:
+    thumb_joint_1: 2.0
+    thumb_joint_2: 2.0
+    thumb_joint_3: 2.0
+    index_joint_1: 2.0
+    index_joint_2: 2.0
+    index_joint_3: 2.0
+    middle_joint_1: 2.0
+    middle_joint_2: 2.0
+    middle_joint_3: 2.0
+    ring_joint_1: 2.0
+    ring_joint_2: 2.0
+    ring_joint_3: 2.0
+    pinky_joint_1: 2.0
+    pinky_joint_2: 2.0
+    pinky_joint_3: 2.0
+  
+  # Force limits (N)
+  max_forces:
+    thumb_joint_1: 50.0
+    thumb_joint_2: 50.0
+    thumb_joint_3: 50.0
+    index_joint_1: 50.0
+    index_joint_2: 50.0
+    index_joint_3: 50.0
+    middle_joint_1: 50.0
+    middle_joint_2: 50.0
+    middle_joint_3: 50.0
+    ring_joint_1: 50.0
+    ring_joint_2: 50.0
+    ring_joint_3: 50.0
+    pinky_joint_1: 50.0
+    pinky_joint_2: 50.0
+    pinky_joint_3: 50.0
+
+# Control configuration
+control:
+  type: impedance  # impedance, force, hybrid, mpc
+  
+  # Impedance control parameters
+  kp: 100.0  # Position stiffness
+  kd: 10.0   # Velocity damping
+  ki: 0.0    # Integral gain
+  
+  # Force control parameters
+  force_kp: 1.0
+  force_kd: 0.1
+  force_ki: 0.0
+  
+  # Safety limits
+  max_velocity: 1.0
+  max_acceleration: 10.0
+  max_force: 100.0
+  
+  # MPC parameters
+  horizon: 10
+  dt: 0.01
+  
+  # Filter parameters
+  cutoff_frequency: 10.0
+
+# Simulation configuration
+simulation:
+  physics_engine: pybullet
+  timestep: 0.001
+  gravity: [0, 0, -9.81]
+  
+  # Rendering parameters
+  enable_gui: true
+  width: 1280
+  height: 720
+  
+  # Contact parameters
+  contact_stiffness: 1000.0
+  contact_damping: 100.0
+  
+  # Safety parameters
+  max_simulation_time: 60.0
+  emergency_stop_threshold: 1000.0
+
+# Evaluation configuration
+evaluation:
+  results_dir: results
+  metrics:
+    - grasp_success_rate
+    - position_rmse
+    - orientation_rmse
+    - force_rmse
+    - jerk_norm
+    - acceleration_norm
+    - energy_consumption
+    - execution_time
+    - overshoot
+    - settling_time
+  
+  # Success thresholds
+  position_threshold: 0.01  # 1cm
+  orientation_threshold: 0.1  # ~6 degrees
+  force_threshold: 1.0  # 1N
+
+# Logging configuration
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: logs/manipulation.log
